@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apna AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:white}
+header{padding:18px;background:#151c32;border-bottom:1px solid #303854}
+header h2{margin:0;color:#a78bfa}
+main{max-width:800px;margin:auto;padding:18px}
+.card{background:#151c32;border:1px solid #343d5c;border-radius:18px;padding:18px;margin-bottom:16px}
+button{background:#6d3df5;color:white;border:0;border-radius:12px;padding:12px;margin:5px;cursor:pointer}
+input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #444d68;background:#0b1020;color:white}
+#chat{min-height:250px;max-height:55vh;overflow:auto}
+.msg{padding:12px;margin:10px 0;border-radius:12px;background:#202945;white-space:pre-wrap}
+.user{background:#423080}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tools button{padding:15px}
+</style>
+</head>
+<body>
+<header><h2>✨ Apna AI</h2><p>आपका अपना AI सहायक</p></header>
+<main>
+<div class="card">
+<h3>नमस्ते! Apna AI में आपका स्वागत है।</h3>
+<p>आप क्या करना चाहते हैं?</p>
+</div>
+<div class="card">
+<h3>AI चैट</h3>
+<div id="chat"></div>
+<textarea id="question" placeholder="अपना सवाल लिखें..." rows="3"></textarea>
+<button onclick="send()">भेजें ➤</button>
+<button onclick="clearChat()">नई चैट</button>
+</div>
+<div class="card">
+<h3>सभी टूल</h3>
+<div class="tools">
+<button onclick="tool('लेखन')">✍️ लेखन</button>
+<button onclick="tool('कोड')">💻 कोड</button>
+<button onclick="tool('अनुवाद')">🌐 अनुवाद</button>
+<button onclick="tool('सारांश')">📄 सारांश</button>
+<button onclick="tool('पढ़ाई')">🎓 पढ़ाई</button>
+<button onclick="tool('गणना')">🧮 गणना</button>
+<button onclick="tool('आइडिया')">💡 आइडिया</button>
+<button onclick="tool('फोटो')">🖼️ फोटो</button>
+</div>
+</div>
+<div class="card">
+<h3>फोटो चुनें</h3>
+<input type="file" accept="image/*" onchange="photo(this)">
+<div id="preview"></div>
+</div>
+</main>
+<script>
+function add(text,cls){
+let d=document.createElement('div');
+d.className='msg '+cls;
+d.textContent=text;
+document.getElementById('chat').appendChild(d);
+document.getElementById('chat').scrollTop=99999;
+}
+function send(){
+let q=document.getElementById('question');
+let t=q.value.trim();
+if(!t)return;
+add(t,'user');
+q.value='';
+add('यह Apna AI का शुरुआती डेमो है। असली AI जवाब पाने के लिए सुरक्षित AI सर्वर जोड़ना बाकी है।','');
+}
+function tool(name){
+document.getElementById('question').value=
+name+' टूल में मेरी मदद करें: ';
+document.getElementById('question').focus();
+}
+function clearChat(){
+document.getElementById('chat').innerHTML='';
+}
+function photo(input){
+let f=input.files[0];
+if(!f)return;
+let u=URL.createObjectURL(f);
+document.getElementById('preview').innerHTML='';
+let im=document.createElement('img');
+im.src=u;
+im.style.maxWidth='100%';
+im.style.marginTop='10px';
+document.getElementById('preview').appendChild(im);
+}
+</script>
+</body>
+</html>
